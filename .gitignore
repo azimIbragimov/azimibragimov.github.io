@@ -22,3 +22,4 @@ vendor/
 .superpowers/
 .jekyll-cache/
 __pycache__/
+.claude/

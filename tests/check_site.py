@@ -258,6 +258,14 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn('href="#"', self.page.raw)
         self.assertIn('src="/assets/js/cite.js"', self.page.raw)
 
+    def test_cite_panel_cannot_widen_page(self):
+        # An open <details> is a flex item in .lk; without min-width:0 its <pre>
+        # forces the page wider than a phone screen (seen at 375px: 702px wide).
+        css = read("assets/css/site.css").replace(" ", "")
+        rule = re.search(r"\.cite\[open\]\{([^}]*)\}", css)
+        self.assertIsNotNone(rule)
+        self.assertIn("min-width:0", rule.group(1))
+
     def test_docs_and_tests_not_published(self):
         for d in ("docs", "tests", "vendor"):
             self.assertFalse(os.path.exists(os.path.join(SITE, d)), d)
