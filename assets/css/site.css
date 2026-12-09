@@ -1,0 +1,54 @@
+  :root{--paper:#faf7f2;--card:#fffdf9;--ink:#1f1b16;--ink2:#3d362e;--muted:#7a7065;--rule:#e6dfd3;--accent:#9a3b1e;--soft:#f1e3da;--ok:#4f6b3a;--oksoft:#e4ead9;
+    --serif:"Fraunces","Iowan Old Style",ui-serif,"New York",Georgia,serif;
+    --text:"Source Serif 4","Iowan Old Style",ui-serif,Georgia,serif;
+    --sans:Inter,-apple-system,system-ui,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--text)}
+  main{max-width:780px;margin:0 auto;padding:72px 32px 80px}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid #e2bfb1}
+  a:hover{border-bottom-color:var(--accent)}
+  header{display:grid;grid-template-columns:150px 1fr;gap:36px;align-items:center}
+  header img{width:150px;height:150px;border-radius:50%;object-fit:cover;background:#ece3d6}
+  h1{font-family:var(--serif);font-weight:500;font-size:40px;letter-spacing:-.6px;line-height:1.1}
+  .role{font-family:var(--sans);font-size:14px;color:var(--muted);margin-top:8px}
+  .contact{font-family:var(--sans);font-size:14px;margin-top:14px;display:flex;gap:18px;flex-wrap:wrap}
+  .bio{font-size:18.5px;line-height:1.7;color:var(--ink2);margin-top:40px}
+  h2{font-family:var(--sans);font-size:12px;letter-spacing:2.2px;text-transform:uppercase;color:var(--accent);font-weight:600;margin:56px 0 18px}
+
+  /* timeline (shared by education + publication progressions) */
+  .tl{list-style:none;position:relative;margin-top:10px}
+  .tl li{position:relative;padding:0 0 14px 28px}
+  .tl li:last-child{padding-bottom:0}
+  .tl li::before{content:"";position:absolute;left:6px;top:14px;bottom:-4px;width:1.5px;background:var(--rule)}
+  .tl li:last-child::before{display:none}
+  .dot{position:absolute;left:0;top:4px;width:14px;height:14px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--accent);font-family:var(--sans);font-weight:700}
+  .dot.ok{background:var(--oksoft);color:var(--ok)}
+  .dot.star{background:var(--accent);color:#fff}
+  .st{font-size:16px;color:var(--ink2);line-height:1.45}
+  .st i{color:var(--ink)}
+  .sub{font-family:var(--sans);font-size:12.5px;color:var(--muted);margin-top:2px}
+  .lk{font-family:var(--sans);font-size:12.5px;margin-top:3px;display:flex;gap:10px}
+
+  /* education: one continuous progression, newest on top */
+  .tl.edu{margin-left:64px}
+  .tl.edu li{padding:0 0 30px 34px}
+  .tl.edu li:last-child{padding-bottom:0}
+  .tl.edu li::before{left:8px;top:20px;bottom:2px;width:2px}
+  .tl.edu li:nth-last-child(2)::before{background:linear-gradient(var(--rule),var(--accent))}
+  .tl.edu .dot{width:18px;height:18px;top:3px;font-size:11px}
+  .tl.edu .yr{position:absolute;left:-64px;top:2px;width:48px;text-align:right;font-family:var(--serif);font-size:17px;color:#b3a794}
+  .tl.edu li.now .yr{color:var(--accent)}
+  .tl.edu .st{font-family:var(--serif);font-size:19px;color:var(--ink)}
+  .tl.edu .st b{font-weight:600}
+  .tl.edu .sub{font-size:13px;margin-top:3px}
+  .dot.pulse{background:var(--accent);box-shadow:0 0 0 0 rgba(154,59,30,.45);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(154,59,30,.45)}70%{box-shadow:0 0 0 10px rgba(154,59,30,0)}100%{box-shadow:0 0 0 0 rgba(154,59,30,0)}}
+
+  /* publication panels */
+  .panel{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:24px 26px 22px;margin-bottom:16px;box-shadow:0 1px 0 rgba(31,27,22,.03)}
+  .panel .t{font-family:var(--serif);font-size:19.5px;font-weight:600;line-height:1.32}
+  .panel .a{font-size:16px;color:#4a433b;margin-top:6px}
+  .panel .a b{color:var(--ink)}
+  .panel .tl{margin-top:16px}
+  footer{font-family:var(--sans);font-size:12.5px;color:var(--muted);margin-top:56px}
+  @media (max-width:560px){header{grid-template-columns:1fr}header img{width:120px;height:120px}h1{font-size:34px}.panel{padding:20px}}

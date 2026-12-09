@@ -21,3 +21,4 @@ vendor/
 # Local agent scratch
 .superpowers/
 .jekyll-cache/
+__pycache__/
