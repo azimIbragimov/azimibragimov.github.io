@@ -151,6 +151,26 @@ class SiteTests(unittest.TestCase):
         for prop, val in re.findall(r"(?<![-\w])(width|min-width)\s*:\s*(\d+)px", css):
             self.assertLessEqual(int(val), 360, f"{prop}: {val}px")
 
+    # --- Task 3: education ------------------------------------------------
+    def test_education_progression(self):
+        sec = self.page.select(id="education", tag="section")[0]
+        lists = sec.select("edu", tag="ul")
+        self.assertEqual(len(lists), 1)
+        items = [li for li in lists[0].children if getattr(li, "tag", None) == "li"]
+        self.assertEqual(len(items), 3)
+        self.assertEqual([text(li.select("yr")[0]) for li in items], ["2023", "2026", "2028"])
+        st = [text(li.select("st")[0]) for li in items]
+        for s, prefix in zip(st, ["B.S.", "M.S.", "Ph.D."]):
+            self.assertTrue(s.startswith(prefix), s)
+        self.assertIn("magna cum laude", st[0])
+        subs = [text(li.select("sub")[0]) for li in items]
+        self.assertEqual(subs, ["University of South Florida · 2020 – 2023",
+                                "University of Florida · 2023 – 2026",
+                                "University of Florida · in progress, expected 2028"])
+        self.assertEqual(["now" in li.classes for li in items], [False, False, True])
+        self.assertTrue(items[2].select("pulse"))
+        self.assertEqual([len(li.select("ok")) for li in items], [1, 1, 0])
+
     def test_docs_and_tests_not_published(self):
         for d in ("docs", "tests", "vendor"):
             self.assertFalse(os.path.exists(os.path.join(SITE, d)), d)

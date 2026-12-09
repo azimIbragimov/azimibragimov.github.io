@@ -1,0 +1,20 @@
+# Oldest first. status: done | current
+- year: 2023
+  degree: B.S.
+  field: Computer Science
+  honor: magna cum laude
+  school: University of South Florida
+  range: 2020 – 2023
+  status: done
+- year: 2026
+  degree: M.S.
+  field: Computer Science
+  school: University of Florida
+  range: 2023 – 2026
+  status: done
+- year: 2028
+  degree: Ph.D.
+  field: Computer Science
+  school: University of Florida
+  range: in progress, expected 2028
+  status: current

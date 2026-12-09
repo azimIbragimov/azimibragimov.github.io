@@ -1,0 +1,10 @@
+<ul class="tl edu">
+{%- for d in site.data.education %}
+  <li{% if d.status == "current" %} class="now"{% endif %}>
+    {%- if d.status == "current" %}<span class="dot pulse"></span>{% else %}<span class="dot ok">✓</span>{% endif %}
+    <div class="yr">{{ d.year }}</div>
+    <div class="st"><b>{{ d.degree }}</b> in {{ d.field }}{% if d.honor %}, <i>{{ d.honor }}</i>{% endif %}</div>
+    <div class="sub">{{ d.school }} · {{ d.range }}</div>
+  </li>
+{%- endfor %}
+</ul>
