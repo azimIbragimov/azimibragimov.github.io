@@ -237,6 +237,27 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn("&amp;amp;", self.page.raw)
         self.assertNotIn("&lt;i&gt;", self.page.raw)
 
+    # --- Task 5: cite panels -----------------------------------------------
+    def test_cite_blocks(self):
+        P = self.panels()
+        self.assertEqual(len(self.page.select("cite", tag="details")), 6)
+        for p in P:
+            key = p.attrs["id"].removeprefix("pub-")
+            cites = p.select("cite", tag="details")
+            self.assertEqual(len(cites), 1, key)
+            d = cites[0]
+            self.assertIn("lk", d.parent.classes, key)
+            self.assertIs(d.parent, p.select("lk")[0], f"{key}: cite must be in the first link row")
+            self.assertEqual(text(d.select(tag="summary")[0]), "cite")
+            bib = text(d.select(tag="pre")[0])
+            self.assertTrue(bib.startswith("@"), key)
+            self.assertIn("title", bib)
+            self.assertIn("Ibragimov", bib)
+            self.assertIn("{" + key + ",", bib)
+            self.assertEqual(len(d.select("copy", tag="button")), 1)
+        self.assertNotIn('href="#"', self.page.raw)
+        self.assertIn('src="/assets/js/cite.js"', self.page.raw)
+
     def test_docs_and_tests_not_published(self):
         for d in ("docs", "tests", "vendor"):
             self.assertFalse(os.path.exists(os.path.join(SITE, d)), d)

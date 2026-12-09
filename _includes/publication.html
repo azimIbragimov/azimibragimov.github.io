@@ -7,6 +7,8 @@
       {%- if name == "Azim Ibragimov" %}<b>{{ name }}</b>{% else %}{{ name | escape }}{% endif -%}
     {%- endfor -%}
   </div>
+  {%- assign cite_at = p.steps.size | minus: 1 -%}
+  {%- for s in p.steps -%}{%- if s.links and s.links.size > 0 -%}{%- assign cite_at = forloop.index0 -%}{%- break -%}{%- endif -%}{%- endfor %}
   <ul class="tl">
   {%- for s in p.steps %}
     <li>
@@ -16,8 +18,12 @@
         {%- else %}<span class="dot"></span>
       {%- endcase %}
       <div class="st">{{ s.text }}</div>
-      {%- if s.links and s.links.size > 0 %}
-      <div class="lk">{% for l in s.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</div>
+      {%- assign has_links = false -%}{%- if s.links and s.links.size > 0 -%}{%- assign has_links = true -%}{%- endif -%}
+      {%- if has_links or forloop.index0 == cite_at %}
+      <div class="lk">
+        {%- for l in s.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor -%}
+        {%- if forloop.index0 == cite_at %}<details class="cite"><summary>cite</summary><pre>{{ p.bibtex | escape }}</pre><button class="copy" type="button">Copy</button></details>{% endif -%}
+      </div>
       {%- endif %}
     </li>
   {%- endfor %}
