@@ -60,6 +60,7 @@
       text: Oral presentation at <i>IEEE VR 2026</i>, Daegu, South Korea.
       links:
         - {label: conference, url: "https://ieeevr.org/2026/"}
+        - {label: recording, url: "https://www.youtube.com/watch?v=OGPVIrfeoBk"}
   bibtex: |-
     @article{ibragimov2026toward,
       title={Toward Multimodal Privacy in XR: Design and Evaluation of Composite Privatization Methods for Gaze and Body Tracking Data},
@@ -128,6 +129,8 @@
         - {label: code, url: "https://github.com/azimIbragimov/gait-gender"}
     - kind: oral
       text: Oral presentation at <i>IEEE FG 2024</i>, Istanbul, Türkiye.
+      links:
+        - {label: recording, url: "https://www.youtube.com/watch?v=7VC46TYccCY"}
   bibtex: |-
     @inproceedings{ibragimov2024unveiling,
       title={Unveiling Gender Effects in Gait Recognition using Conditional-Matched Bootstrap Analysis},
