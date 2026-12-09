@@ -36,7 +36,7 @@
   .tl.edu li::before{left:8px;top:20px;bottom:2px;width:2px}
   .tl.edu li:nth-last-child(2)::before{background:linear-gradient(var(--rule),var(--accent))}
   .tl.edu .dot{width:18px;height:18px;top:3px;font-size:11px}
-  .tl.edu .yr{position:absolute;left:-64px;top:2px;width:48px;text-align:right;font-family:var(--serif);font-size:17px;color:#b3a794}
+  .tl.edu .yr{position:absolute;left:-64px;top:2px;width:48px;text-align:right;font-family:var(--serif);font-size:17px;color:var(--muted)}
   .tl.edu li.now .yr{color:var(--accent)}
   .tl.edu .st{font-family:var(--serif);font-size:19px;color:var(--ink)}
   .tl.edu .st b{font-weight:600}

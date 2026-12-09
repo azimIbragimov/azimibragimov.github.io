@@ -266,6 +266,28 @@ class SiteTests(unittest.TestCase):
         self.assertIsNotNone(rule)
         self.assertIn("min-width:0", rule.group(1))
 
+    # --- Final review fixes -------------------------------------------------
+    def test_year_labels_readable(self):
+        css = read("assets/css/site.css").replace(" ", "")
+        root = dict(re.findall(r"--([\w-]+):(#[0-9a-fA-F]{6})", css))
+        m = re.search(r"\.tl\.edu\.yr\{[^}]*?(?<![-\w])color:([^;}]+)", css)
+        self.assertIsNotNone(m)
+        val = m.group(1)
+        if val.startswith("var(--"):
+            val = root[val[6:-1]]
+
+        def lum(h):
+            c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+            c = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+            return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+        a, b = sorted([lum(val), lum(root["paper"])], reverse=True)
+        self.assertGreaterEqual((a + 0.05) / (b + 0.05), 4.5, val)
+
+    def test_old_cv_aliases_redirect(self):
+        for path in ("resume", "cv-json", "resume-json"):
+            body = read(f"{path}/index.html")
+            self.assertIn("/files/azim_ibragimov_cv.pdf", body, path)
+
     def test_docs_and_tests_not_published(self):
         for d in ("docs", "tests", "vendor"):
             self.assertFalse(os.path.exists(os.path.join(SITE, d)), d)
