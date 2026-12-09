@@ -239,6 +239,11 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(got, {2: [("recording", "https://www.youtube.com/watch?v=OGPVIrfeoBk")],
                                5: [("recording", "https://www.youtube.com/watch?v=7VC46TYccCY")]})
 
+    def test_oral_conference_links(self):
+        got = {i: [a.attrs.get("href") for a in li.select(tag="a") if text(a) == "conference"]
+               for i, p in enumerate(self.panels()) for li in self.steps(p) if li.select("star")}
+        self.assertEqual(got, {2: ["https://ieeevr.org/2026/"], 5: ["https://fg2024.ieee-biometrics.org/"]})
+
     def test_step_kinds(self):
         def kind(li):
             d = li.select("dot")[0]
