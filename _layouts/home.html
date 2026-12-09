@@ -35,6 +35,7 @@
 
   <section id="publications">
     <h2>Publications</h2>
+    {% for paper in site.data.publications %}{% include publication.html paper=paper %}{% endfor %}
   </section>
 
   <footer>© {{ site.time | date: "%Y" }} Azim Ibragimov</footer>

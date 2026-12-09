@@ -171,6 +171,72 @@ class SiteTests(unittest.TestCase):
         self.assertTrue(items[2].select("pulse"))
         self.assertEqual([len(li.select("ok")) for li in items], [1, 1, 0])
 
+    # --- Task 4: publications ---------------------------------------------
+    def panels(self):
+        return self.page.select("panel")
+
+    def steps(self, panel):
+        return [li for ul in panel.select("tl", tag="ul") for li in ul.children if getattr(li, "tag", None) == "li"]
+
+    def test_publication_order(self):
+        starts = ["Why User Studies", "SoK: Motion Data Privacy", "Toward Multimodal Privacy in XR",
+                  "Fingerprint Pore Detection", "Privacy-Preserving Gaze Data Streaming", "Unveiling Gender Effects"]
+        titles = [text(p.select("t")[0]) for p in self.panels()]
+        self.assertEqual(len(titles), 6)
+        for t, s in zip(titles, starts):
+            self.assertTrue(t.startswith(s), t)
+
+    def test_self_bolded_once_per_paper(self):
+        for p in self.panels():
+            a = p.select("a")[0]
+            bolds = a.select(tag="b")
+            self.assertEqual([text(b) for b in bolds], ["Azim Ibragimov"], text(a))
+        self.assertTrue(text(self.panels()[4].select("a")[0]).startswith("Ethan Wilson"))
+
+    def test_publication_links(self):
+        def hrefs(p):
+            return [a.attrs.get("href", "") for a in p.select(tag="a")]
+        P = self.panels()
+        expect = {
+            0: ["https://arxiv.org/abs/2609.12415"],
+            1: ["https://arxiv.org/abs/2609.00711",
+                "https://github.com/azimIbragimov/SoK-Motion-Data-Privacy-in-Extended-Reality"],
+            2: ["https://arxiv.org/abs/2506.13882", "https://ieeevr.org/2026/"],
+            3: ["https://arxiv.org/abs/2211.14716", "https://doi.org/10.1109/TBIOM.2025.3560655",
+                "https://github.com/azimIbragimov/Fingerprint-Pore-Detection-A-Survey"],
+            4: ["https://arxiv.org/abs/2402.07687", "https://doi.org/10.1109/TVCG.2024.3372032",
+                "https://zenodo.org/records/10519537"],
+            5: ["https://doi.org/10.1109/FG59268.2024.10582036", "https://github.com/azimIbragimov/gait-gender"],
+        }
+        for i, urls in expect.items():
+            for u in urls:
+                self.assertIn(u, hrefs(P[i]), (i, u))
+        self.assertFalse(any("github.com" in h for h in hrefs(P[2])), "XR paper must have no code link yet")
+        self.assertNotIn("ieeevr.org/2024", self.page.raw)
+
+    def test_orals(self):
+        orals = [(i, text(li.select("st")[0])) for i, p in enumerate(self.panels()) for li in self.steps(p)
+                 if li.select("star")]
+        self.assertEqual(orals, [(2, "Oral presentation at IEEE VR 2026, Daegu, South Korea."),
+                                 (5, "Oral presentation at IEEE FG 2024, Istanbul, Türkiye.")])
+
+    def test_step_kinds(self):
+        def kind(li):
+            d = li.select("dot")[0]
+            return "star" if "star" in d.classes else "ok" if "ok" in d.classes else "pre"
+        got = [[kind(li) for li in self.steps(p)] for p in self.panels()]
+        self.assertEqual(got, [["pre"], ["pre"], ["pre", "ok", "star"], ["pre", "ok"], ["pre", "ok"], ["ok", "star"]])
+
+    def test_no_empty_link_rows(self):
+        for lk in self.page.select("lk"):
+            self.assertTrue(lk.select(tag="a") or lk.select(tag="details"), "empty .lk row")
+
+    def test_special_characters_render(self):
+        for s in ("Türkiye", "Maurício", "VR Motion Privacy?"):
+            self.assertIn(s, text(self.page.root))
+        self.assertNotIn("&amp;amp;", self.page.raw)
+        self.assertNotIn("&lt;i&gt;", self.page.raw)
+
     def test_docs_and_tests_not_published(self):
         for d in ("docs", "tests", "vendor"):
             self.assertFalse(os.path.exists(os.path.join(SITE, d)), d)

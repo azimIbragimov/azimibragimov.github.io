@@ -1,0 +1,25 @@
+{%- assign p = include.paper -%}
+<div class="panel" id="pub-{{ p.id }}">
+  <div class="t">{{ p.title | escape }}</div>
+  <div class="a">
+    {%- for name in p.authors -%}
+      {%- if forloop.last and forloop.length > 1 %}{% if forloop.length > 2 %},{% endif %} and {% elsif forloop.index > 1 %}, {% endif -%}
+      {%- if name == "Azim Ibragimov" %}<b>{{ name }}</b>{% else %}{{ name | escape }}{% endif -%}
+    {%- endfor -%}
+  </div>
+  <ul class="tl">
+  {%- for s in p.steps %}
+    <li>
+      {%- case s.kind -%}
+        {%- when "oral" %}<span class="dot star">★</span>
+        {%- when "accepted", "published" %}<span class="dot ok">✓</span>
+        {%- else %}<span class="dot"></span>
+      {%- endcase %}
+      <div class="st">{{ s.text }}</div>
+      {%- if s.links and s.links.size > 0 %}
+      <div class="lk">{% for l in s.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</div>
+      {%- endif %}
+    </li>
+  {%- endfor %}
+  </ul>
+</div>

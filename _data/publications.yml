@@ -1,0 +1,143 @@
+# Newest first. Each paper:
+#   id: short unique key (used as the panel id and BibTeX key)
+#   title, authors (list; "Azim Ibragimov" is bolded automatically)
+#   steps: the paper's history, oldest first.
+#     kind: preprint | accepted | published | oral
+#     text: shown as-is (may contain <i>…</i>)
+#     links: optional list of {label, url}
+#   bibtex: shown in the "cite" panel
+
+- id: ibragimov2026userstudies
+  title: "Why User Studies and Participant Experience Reporting Matter for VR Motion Privacy?"
+  authors: [Azim Ibragimov, Eric D. Ragan]
+  steps:
+    - kind: preprint
+      text: Preprint in <i>arXiv</i>, 2026.
+      links:
+        - {label: view, url: "https://arxiv.org/abs/2609.12415"}
+        - {label: pdf, url: "https://arxiv.org/pdf/2609.12415"}
+  bibtex: |-
+    @misc{ibragimov2026userstudies,
+      title         = {Why User Studies and Participant Experience Reporting Matter for VR Motion Privacy?},
+      author        = {Ibragimov, Azim and Ragan, Eric D.},
+      year          = {2026},
+      eprint        = {2609.12415},
+      archivePrefix = {arXiv}
+    }
+
+- id: ibragimov2026sok
+  title: "SoK: Motion Data Privacy in Extended Reality"
+  authors: [Azim Ibragimov, Alina Vasina, Uliana Polshcha, Eric D. Ragan]
+  steps:
+    - kind: preprint
+      text: Preprint in <i>arXiv</i>, 2026.
+      links:
+        - {label: view, url: "https://arxiv.org/abs/2609.00711"}
+        - {label: pdf, url: "https://arxiv.org/pdf/2609.00711"}
+        - {label: code, url: "https://github.com/azimIbragimov/SoK-Motion-Data-Privacy-in-Extended-Reality"}
+  bibtex: |-
+    @misc{ibragimov2026sok,
+      title         = {{SoK}: Motion Data Privacy in Extended Reality},
+      author        = {Ibragimov, Azim and Vasina, Alina and Polshcha, Uliana and Ragan, Eric D.},
+      year          = {2026},
+      eprint        = {2609.00711},
+      archivePrefix = {arXiv}
+    }
+
+- id: ibragimov2026multimodal
+  title: "Toward Multimodal Privacy in XR: Design and Evaluation of Composite Privatization Methods for Gaze and Body Tracking Data"
+  authors: [Azim Ibragimov, Ethan Wilson, Kevin R. B. Butler, Eakta Jain]
+  steps:
+    - kind: preprint
+      text: Preprint in <i>arXiv</i>, 2025.
+      links:
+        - {label: view, url: "https://arxiv.org/abs/2506.13882"}
+        - {label: pdf, url: "https://arxiv.org/pdf/2506.13882"}
+    - kind: accepted
+      text: Accepted in <i>IEEE Transactions on Visualization and Computer Graphics</i>, 2026.
+    - kind: oral
+      text: Oral presentation at <i>IEEE VR 2026</i>, Daegu, South Korea.
+      links:
+        - {label: conference, url: "https://ieeevr.org/2026/"}
+  bibtex: |-
+    @article{ibragimov2026multimodal,
+      title   = {Toward Multimodal Privacy in {XR}: Design and Evaluation of Composite Privatization Methods for Gaze and Body Tracking Data},
+      author  = {Ibragimov, Azim and Wilson, Ethan and Butler, Kevin R. B. and Jain, Eakta},
+      journal = {IEEE Transactions on Visualization and Computer Graphics},
+      year    = {2026},
+      note    = {To appear}
+    }
+
+- id: ibragimov2025pore
+  title: "Fingerprint Pore Detection: A Survey"
+  authors: [Azim Ibragimov, Maurício Pamplona Segundo]
+  steps:
+    - kind: preprint
+      text: Preprint in <i>arXiv</i>, 2022.
+      links:
+        - {label: view, url: "https://arxiv.org/abs/2211.14716"}
+        - {label: pdf, url: "https://arxiv.org/pdf/2211.14716"}
+    - kind: published
+      text: Published in <i>IEEE Transactions on Biometrics, Behavior, and Identity Science</i>, 2025.
+      links:
+        - {label: view, url: "https://doi.org/10.1109/TBIOM.2025.3560655"}
+        - {label: code, url: "https://github.com/azimIbragimov/Fingerprint-Pore-Detection-A-Survey"}
+  bibtex: |-
+    @article{ibragimov2025pore,
+      title   = {Fingerprint Pore Detection: A Survey},
+      author  = {Ibragimov, Azim and Pamplona Segundo, Maur{\'\i}cio},
+      journal = {IEEE Transactions on Biometrics, Behavior, and Identity Science},
+      volume  = {7},
+      number  = {4},
+      pages   = {848--861},
+      year    = {2025},
+      doi     = {10.1109/TBIOM.2025.3560655}
+    }
+
+- id: wilson2024gaze
+  title: "Privacy-Preserving Gaze Data Streaming in Immersive Interactive Virtual Reality: Robustness and User Experience"
+  authors: [Ethan Wilson, Azim Ibragimov, Michael J. Proulx, Sai Deep Tetali, Kevin Butler, Eakta Jain]
+  steps:
+    - kind: preprint
+      text: Preprint in <i>arXiv</i>, 2024.
+      links:
+        - {label: view, url: "https://arxiv.org/abs/2402.07687"}
+        - {label: pdf, url: "https://arxiv.org/pdf/2402.07687"}
+    - kind: published
+      text: Published in <i>IEEE Transactions on Visualization and Computer Graphics</i>, 2024.
+      links:
+        - {label: view, url: "https://doi.org/10.1109/TVCG.2024.3372032"}
+        - {label: dataset, url: "https://zenodo.org/records/10519537"}
+  bibtex: |-
+    @article{wilson2024gaze,
+      title   = {Privacy-Preserving Gaze Data Streaming in Immersive Interactive Virtual Reality: Robustness and User Experience},
+      author  = {Wilson, Ethan and Ibragimov, Azim and Proulx, Michael J. and Tetali, Sai Deep and Butler, Kevin and Jain, Eakta},
+      journal = {IEEE Transactions on Visualization and Computer Graphics},
+      volume  = {30},
+      number  = {5},
+      pages   = {2257--2268},
+      year    = {2024},
+      doi     = {10.1109/TVCG.2024.3372032}
+    }
+
+- id: ibragimov2024gait
+  title: "Unveiling Gender Effects in Gait Recognition Using Conditional-Matched Bootstrap Analysis"
+  authors: [Azim Ibragimov, Maurício Pamplona Segundo, Sudeep Sarkar, Kevin Bowyer]
+  steps:
+    - kind: published
+      text: Published in <i>IEEE International Conference on Automatic Face and Gesture Recognition (FG)</i>, 2024.
+      links:
+        - {label: view, url: "https://doi.org/10.1109/FG59268.2024.10582036"}
+        - {label: code, url: "https://github.com/azimIbragimov/gait-gender"}
+    - kind: oral
+      text: Oral presentation at <i>IEEE FG 2024</i>, Istanbul, Türkiye.
+  bibtex: |-
+    @inproceedings{ibragimov2024gait,
+      title     = {Unveiling Gender Effects in Gait Recognition Using Conditional-Matched Bootstrap Analysis},
+      author    = {Ibragimov, Azim and Pamplona Segundo, Maur{\'\i}cio and Sarkar, Sudeep and Bowyer, Kevin},
+      booktitle = {2024 IEEE 18th International Conference on Automatic Face and Gesture Recognition (FG)},
+      address   = {Istanbul, T{\"u}rkiye},
+      pages     = {1--10},
+      year      = {2024},
+      doi       = {10.1109/FG59268.2024.10582036}
+    }
