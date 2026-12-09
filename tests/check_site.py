@@ -117,6 +117,9 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(len(bio), 1)
         self.assertEqual(text(bio[0]), BIO)
         self.assertNotIn("voice", text(bio[0]).lower())
+        links = bio[0].select(tag="a")
+        self.assertEqual([(text(a), a.attrs.get("href")) for a in links],
+                         [("INDIE Lab", "https://indie.cise.ufl.edu/")])
 
     def test_sections_present(self):
         self.assertEqual(len(self.page.select(id="education", tag="section")), 1)
@@ -201,7 +204,8 @@ class SiteTests(unittest.TestCase):
             0: ["https://arxiv.org/abs/2609.12415"],
             1: ["https://arxiv.org/abs/2609.00711",
                 "https://github.com/azimIbragimov/SoK-Motion-Data-Privacy-in-Extended-Reality"],
-            2: ["https://arxiv.org/abs/2506.13882", "https://ieeevr.org/2026/"],
+            2: ["https://arxiv.org/abs/2506.13882", "https://ieeevr.org/2026/",
+                "https://github.com/azimIbragimov/XR-Privacy-SDK"],
             3: ["https://arxiv.org/abs/2211.14716", "https://doi.org/10.1109/TBIOM.2025.3560655",
                 "https://github.com/azimIbragimov/Fingerprint-Pore-Detection-A-Survey"],
             4: ["https://arxiv.org/abs/2402.07687", "https://doi.org/10.1109/TVCG.2024.3372032",
@@ -211,7 +215,6 @@ class SiteTests(unittest.TestCase):
         for i, urls in expect.items():
             for u in urls:
                 self.assertIn(u, hrefs(P[i]), (i, u))
-        self.assertFalse(any("github.com" in h for h in hrefs(P[2])), "XR paper must have no code link yet")
         self.assertNotIn("ieeevr.org/2024", self.page.raw)
 
     def test_orals(self):

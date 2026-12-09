@@ -55,6 +55,8 @@
         - {label: pdf, url: "https://arxiv.org/pdf/2506.13882"}
     - kind: accepted
       text: Accepted in <i>IEEE Transactions on Visualization and Computer Graphics</i>, 2026.
+      links:
+        - {label: code, url: "https://github.com/azimIbragimov/XR-Privacy-SDK"}
     - kind: oral
       text: Oral presentation at <i>IEEE VR 2026</i>, Daegu, South Korea.
       links:
