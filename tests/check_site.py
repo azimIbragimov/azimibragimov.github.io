@@ -92,6 +92,16 @@ def load_page():
     return Page(read("index.html"))
 
 
+SCHOLAR_KEYS = {
+    "ibragimov2026userstudies": "ibragimov2026user",
+    "ibragimov2026sok": "ibragimov2026sok",
+    "ibragimov2026multimodal": "ibragimov2026toward",
+    "ibragimov2025pore": "ibragimov2025fingerprint",
+    "wilson2024gaze": "wilson2024privacy",
+    "ibragimov2024gait": "ibragimov2024unveiling",
+}
+
+
 class SiteTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -230,6 +240,25 @@ class SiteTests(unittest.TestCase):
         got = [[kind(li) for li in self.steps(p)] for p in self.panels()]
         self.assertEqual(got, [["pre"], ["pre"], ["pre", "ok", "star"], ["pre", "ok"], ["pre", "ok"], ["ok", "star"]])
 
+    def test_buttons_live_on_arxiv_step(self):
+        # Papers with an arXiv preprint keep every button (pdf, code, dataset, cite) on that step;
+        # published steps carry only the publisher "view" link.
+        for p in self.panels():
+            steps = self.steps(p)
+            if not steps[0].select("dot") or "ok" in steps[0].select("dot")[0].classes:
+                continue  # no arXiv preprint (gait paper)
+            for li in steps[1:]:
+                if not "ok" in li.select("dot")[0].classes:
+                    continue
+                labels = [text(a) for a in li.select(tag="a")]
+                self.assertIn(labels, ([], ["view"]), (p.attrs["id"], labels))
+                self.assertFalse(li.select("cite", tag="details"), p.attrs["id"])
+
+    def test_says_published_not_accepted(self):
+        self.assertNotIn("Accepted", text(self.page.root))
+        self.assertIn("Published in IEEE Transactions on Visualization and Computer Graphics, 2026.",
+                      text(self.page.root))
+
     def test_no_empty_link_rows(self):
         for lk in self.page.select("lk"):
             self.assertTrue(lk.select(tag="a") or lk.select(tag="details"), "empty .lk row")
@@ -256,7 +285,7 @@ class SiteTests(unittest.TestCase):
             self.assertTrue(bib.startswith("@"), key)
             self.assertIn("title", bib)
             self.assertIn("Ibragimov", bib)
-            self.assertIn("{" + key + ",", bib)
+            self.assertIn("{" + SCHOLAR_KEYS[key] + ",", bib, "BibTeX must be Google Scholar's export")
             self.assertEqual(len(d.select("copy", tag="button")), 1)
         self.assertNotIn('href="#"', self.page.raw)
         self.assertIn('src="/assets/js/cite.js"', self.page.raw)
